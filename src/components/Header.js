@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import styled from "styled-components";
 
 const HeaderContainer = styled.header`
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #000;
   color: white;
   padding: 1rem 0;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -14,7 +14,7 @@ const Nav = styled.nav`
   margin: 0 auto;
   padding: 0 2rem;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
 `;
 
@@ -23,6 +23,7 @@ const Logo = styled(Link)`
   font-weight: bold;
   color: white;
   text-decoration: none;
+  margin-bottom: 1rem;
 
   &:hover {
     color: #f0f0f0;
@@ -35,6 +36,7 @@ const NavMenu = styled.ul`
   margin: 0;
   padding: 0;
   gap: 2rem;
+  justify-content: center;
 `;
 
 const NavItem = styled.li`
@@ -77,7 +79,7 @@ const Header = () => {
   return (
     <HeaderContainer>
       <Nav>
-        <Logo to="/">🏛️ 대전 스탬프 투어</Logo>
+        <Logo to="/">대전 스탬프 투어</Logo>
         <NavMenu>
           <NavItem>
             <NavLink to="/" className={isActive("/") ? "active" : ""}>

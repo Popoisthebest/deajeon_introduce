@@ -1,11 +1,23 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
+import sungSimDangImg from "../assets/imgs/1794428356_bVnev7Uo_5b46b8fc2a15fc666f87d08a124c1b77ad327e19.jpg";
 
 const HomeContainer = styled.div`
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 0;
+`;
+
+const FullWidthImage = styled.img`
+  width: 100vw;
+  height: calc(100vh - 72px); /* 헤더 높이(예: 72px)만큼 제외 */
+  object-fit: cover;
+  display: block;
+  margin-left: calc(-50vw + 50%);
+  margin-top: 0;
+  margin-bottom: 40px;
+  padding: 0;
 `;
 
 // Hero Section
@@ -232,9 +244,51 @@ const ReviewPlace = styled.div`
   font-weight: bold;
 `;
 
+const ArrowButton = styled.button`
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.18);
+  border: none;
+  color: #333;
+  font-size: 2.5rem;
+  z-index: 2;
+  cursor: pointer;
+  padding: 0.5rem 1.2rem;
+  border-radius: 50%;
+  transition: background 0.2s;
+  &:hover {
+    background: rgba(0, 0, 0, 0.32);
+    color: #111;
+  }
+`;
+
+const CarouselWrapper = styled.div`
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-bottom: 0;
+  position: relative;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  overflow: hidden;
+`;
+
+const CarouselInner = styled.div`
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.77, 0, 0.18, 1);
+  will-change: transform;
+  height: 600px;
+`;
+
 const HomePage = () => {
   return (
     <HomeContainer>
+      {/* 헤더 바로 아래에 이미지 */}
+      <FullWidthImage src={sungSimDangImg} alt="성심당 외관" />
+
       {/* Hero Section */}
       <HeroSection>
         <HeroTitle>성심당 쿠폰을 받고, 대전을 여행하세요</HeroTitle>
